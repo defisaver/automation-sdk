@@ -187,10 +187,12 @@ export declare namespace Position {
       quoteToken: EthereumAddress,
       price: string,
       ratioState: RatioState,
+      minimumRatio: number,
+      targetAmount: string,
+      minPrice: string,
+      maxPrice: string,
       tsi: string,
       slippage: string,
-      totalAmount: string,
-      maxPriceDrift: string,
     }
 
     interface BoostOnPriceMorpho extends Base {

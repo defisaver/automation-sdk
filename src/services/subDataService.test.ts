@@ -2758,14 +2758,18 @@ describe('Feature: subDataService.ts', () => {
           debtAssetId: number,
           marketAddr: EthereumAddress,
           user: EthereumAddress,
+          ratioState: RatioState,
+          minimumRatio: number,
+          targetAmount: string,
+          minPrice: number,
+          maxPrice: number,
           tsi: string,
           slippage: string,
-          totalAmount: string,
-          maxPriceDrift: string,
-        ]
+        ],
+        [minPrice: string, maxPrice: string],
       ]
     > = [
-      // Repay of 10 WETH, 1% TSI, 0.5% slippage, 5% max price drift
+      // Repay of 10 WETH between 1500 and 5000 USDC per WETH, 1% TSI, 0.5% slippage
       [
         [
           '0x000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2',
@@ -2774,14 +2778,18 @@ describe('Feature: subDataService.ts', () => {
           '0x0000000000000000000000000000000000000000000000000000000000000001',
           '0x00000000000000000000000087870bca3f3fd6335c3f4ce8392d69d0b4161d39',
           '0x0000000000000000000000001234567890123456789012345678901234567890',
+          '0x0000000000000000000000000000000000000000000000000000000000000001',
+          '0x0000000000000000000000000000000000000000000000000000000000000000',
+          '0x0000000000000000000000000000000000000000000000008ac7230489e80000',
+          '0x00000000000000000000000000000000000000000000000000000022ecb25c00',
+          '0x000000000000000000000000000000000000000000000000000000746a528800',
           '0x000000000000000000000000000000000000000000000000002386f26fc10000',
           '0x0000000000000000000000000000000000000000000000000011c37937e08000',
-          '0x0000000000000000000000000000000000000000000000008ac7230489e80000',
-          '0x00000000000000000000000000000000000000000000000000b1a2bc2ec50000',
         ],
-        [WETH, 0, USDC, 1, MARKET, USER, '10000000000000000', '5000000000000000', '10000000000000000000', '50000000000000000'],
+        [WETH, 0, USDC, 1, MARKET, USER, RatioState.UNDER, 0, '10000000000000000000', 1500, 5000, '10000000000000000', '5000000000000000'],
+        ['1500', '5000'],
       ],
-      // Boost of 20000 USDC, zero limits, asset ids above uint8 range
+      // Boost of 20000 USDC down to 125%, price of USDC in WETH, zero limits, asset ids above uint8 range
       [
         [
           '0x000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2',
@@ -2791,11 +2799,15 @@ describe('Feature: subDataService.ts', () => {
           '0x00000000000000000000000087870bca3f3fd6335c3f4ce8392d69d0b4161d39',
           '0x0000000000000000000000001234567890123456789012345678901234567890',
           '0x0000000000000000000000000000000000000000000000000000000000000000',
-          '0x0000000000000000000000000000000000000000000000000000000000000000',
+          '0x0000000000000000000000000000000000000000000000001158e460913d0000',
           '0x00000000000000000000000000000000000000000000000000000004a817c800',
+          '0x0000000000000000000000000000000000000000000000000000000000004e20',
+          '0x000000000000000000000000000000000000000000000000000000000000afc8',
+          '0x0000000000000000000000000000000000000000000000000000000000000000',
           '0x0000000000000000000000000000000000000000000000000000000000000000',
         ],
-        [WETH, 300, USDC, 400, MARKET, USER, '0', '0', '20000000000', '0'],
+        [WETH, 300, USDC, 400, MARKET, USER, RatioState.OVER, 125, '20000000000', 0.0002, 0.00045, '0', '0'],
+        ['0.0002', '0.00045'],
       ],
     ];
 
@@ -2808,9 +2820,9 @@ describe('Feature: subDataService.ts', () => {
     });
 
     describe('decode()', () => {
-      examples.forEach(([encoded, [collAsset, collAssetId, debtAsset, debtAssetId, marketAddr, user, tsi, slippage, totalAmount, maxPriceDrift]]) => {
+      examples.forEach(([encoded, [collAsset, collAssetId, debtAsset, debtAssetId, marketAddr, user, ratioState, minimumRatio, targetAmount, , , tsi, slippage], [minPrice, maxPrice]]) => {
         const expected = {
-          collAsset, collAssetId, debtAsset, debtAssetId, marketAddr, owner: user, tsi, slippage, totalAmount, maxPriceDrift,
+          collAsset, collAssetId, debtAsset, debtAssetId, marketAddr, owner: user, ratioState, minimumRatio, targetAmount, minPrice, maxPrice, tsi, slippage,
         };
 
         it(`Given ${JSON.stringify(encoded)} should return expected value: ${JSON.stringify(expected)}`, () => {

@@ -484,10 +484,12 @@ function parseAaveV3TsiOptimizedLeverageManagement(position: Position.Automated,
     quoteToken: triggerData.quoteTokenAddress,
     price: triggerData.price,
     ratioState: triggerData.ratioState,
+    minimumRatio: subData.minimumRatio,
+    targetAmount: subData.targetAmount,
+    minPrice: subData.minPrice,
+    maxPrice: subData.maxPrice,
     tsi: subData.tsi,
     slippage: subData.slippage,
-    totalAmount: subData.totalAmount,
-    maxPriceDrift: subData.maxPriceDrift,
   };
 
   return _position;

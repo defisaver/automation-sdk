@@ -285,19 +285,19 @@ describe('Feature: strategiesService.ts', () => {
     const weth = '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2';
     const usdc = '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48';
 
-    const bundles: Array<[string, Bundles.MainnetIds, Strategies.Identifiers, RatioState]> = [
-      ['SW repay', Bundles.MainnetIds.AAVE_V3_SW_TSI_OPTIMIZED_REPAY, Strategies.Identifiers.TsiOptimizedRepay, RatioState.UNDER],
-      ['EOA repay', Bundles.MainnetIds.AAVE_V3_EOA_TSI_OPTIMIZED_REPAY, Strategies.Identifiers.EoaTsiOptimizedRepay, RatioState.UNDER],
-      ['SW boost', Bundles.MainnetIds.AAVE_V3_SW_TSI_OPTIMIZED_BOOST, Strategies.Identifiers.TsiOptimizedBoost, RatioState.OVER],
-      ['EOA boost', Bundles.MainnetIds.AAVE_V3_EOA_TSI_OPTIMIZED_BOOST, Strategies.Identifiers.EoaTsiOptimizedBoost, RatioState.OVER],
+    const bundles: Array<[string, Bundles.MainnetIds, Strategies.Identifiers, boolean, RatioState]> = [
+      ['SW repay', Bundles.MainnetIds.AAVE_V3_SW_TSI_OPTIMIZED_REPAY, Strategies.Identifiers.TsiOptimizedRepay, false, RatioState.UNDER],
+      ['EOA repay', Bundles.MainnetIds.AAVE_V3_EOA_TSI_OPTIMIZED_REPAY, Strategies.Identifiers.EoaTsiOptimizedRepay, false, RatioState.UNDER],
+      ['SW boost', Bundles.MainnetIds.AAVE_V3_SW_TSI_OPTIMIZED_BOOST, Strategies.Identifiers.TsiOptimizedBoost, true, RatioState.OVER],
+      ['EOA boost', Bundles.MainnetIds.AAVE_V3_EOA_TSI_OPTIMIZED_BOOST, Strategies.Identifiers.EoaTsiOptimizedBoost, true, RatioState.OVER],
     ];
 
-    bundles.forEach(([name, expectedBundleId, expectedStrategyId, ratioState]) => {
+    bundles.forEach(([name, expectedBundleId, expectedStrategyId, isBoost, priceState]) => {
       describe(`${name} bundle`, () => {
         const [bundleId, isBundle, triggerData, subData] = aaveV3Encode.tsiOptimizedLeverageManagementGeneric(
-          expectedBundleId, 1500, ratioState,
+          expectedBundleId, isBoost, 1500, priceState,
           weth, 0, usdc, 1, market, owner,
-          '10000000000000000', '5000000000000000', '10000000000000000000', '50000000000000000',
+          125, '10000000000000000000', 1000, 1600, '10000000000000000', '5000000000000000',
         );
 
         const parseData = {
@@ -322,7 +322,7 @@ describe('Feature: strategiesService.ts', () => {
           expect(result.protocol.id).to.equal(ProtocolIdentifiers.StrategiesAutomation.AaveV3);
         });
 
-        it('should decode sub data including the TSI limits and total amount', () => {
+        it('should decode sub data including the target amount, price range and TSI limits', () => {
           expect(result.strategyData.decoded.subData).to.eql({
             collAsset: weth,
             collAssetId: 0,
@@ -330,14 +330,17 @@ describe('Feature: strategiesService.ts', () => {
             debtAssetId: 1,
             marketAddr: market,
             owner,
+            ratioState: isBoost ? RatioState.OVER : RatioState.UNDER,
+            minimumRatio: 125,
+            targetAmount: '10000000000000000000',
+            minPrice: '1000',
+            maxPrice: '1600',
             tsi: '10000000000000000',
             slippage: '5000000000000000',
-            totalAmount: '10000000000000000000',
-            maxPriceDrift: '50000000000000000',
           });
         });
 
-        it('should fill specific with the trigger price and TSI limits', () => {
+        it('should fill specific with the trigger price, sub limits and TSI limits', () => {
           expect(result.specific).to.eql({
             collAsset: weth,
             collAssetId: 0,
@@ -346,11 +349,13 @@ describe('Feature: strategiesService.ts', () => {
             baseToken: weth,
             quoteToken: usdc,
             price: '1500',
-            ratioState,
+            ratioState: priceState,
+            minimumRatio: 125,
+            targetAmount: '10000000000000000000',
+            minPrice: '1000',
+            maxPrice: '1600',
             tsi: '10000000000000000',
             slippage: '5000000000000000',
-            totalAmount: '10000000000000000000',
-            maxPriceDrift: '50000000000000000',
           });
         });
       });
