@@ -279,4 +279,81 @@ describe('Feature: strategiesService.ts', () => {
       });
     });
   });
+  describe('When parsing Aave V3 TSI optimized repay and boost bundles', () => {
+    const owner = '0x1234567890123456789012345678901234567890';
+    const market = '0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e';
+    const weth = '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2';
+    const usdc = '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48';
+
+    const bundles: Array<[string, Bundles.MainnetIds, Strategies.Identifiers, RatioState]> = [
+      ['SW repay', Bundles.MainnetIds.AAVE_V3_SW_TSI_OPTIMIZED_REPAY, Strategies.Identifiers.TsiOptimizedRepay, RatioState.UNDER],
+      ['EOA repay', Bundles.MainnetIds.AAVE_V3_EOA_TSI_OPTIMIZED_REPAY, Strategies.Identifiers.EoaTsiOptimizedRepay, RatioState.UNDER],
+      ['SW boost', Bundles.MainnetIds.AAVE_V3_SW_TSI_OPTIMIZED_BOOST, Strategies.Identifiers.TsiOptimizedBoost, RatioState.OVER],
+      ['EOA boost', Bundles.MainnetIds.AAVE_V3_EOA_TSI_OPTIMIZED_BOOST, Strategies.Identifiers.EoaTsiOptimizedBoost, RatioState.OVER],
+    ];
+
+    bundles.forEach(([name, expectedBundleId, expectedStrategyId, ratioState]) => {
+      describe(`${name} bundle`, () => {
+        const [bundleId, isBundle, triggerData, subData] = aaveV3Encode.tsiOptimizedLeverageManagementGeneric(
+          expectedBundleId, 1500, ratioState,
+          weth, 0, usdc, 1, market, owner,
+          '10000000000000000', '5000000000000000', '10000000000000000000', '50000000000000000',
+        );
+
+        const parseData = {
+          chainId: 1,
+          blockNumber: 1,
+          subscriptionEventData: {
+            subId: '1',
+            proxy: owner,
+            subHash: '0xhash',
+            subStruct: {
+              strategyOrBundleId: String(bundleId), isBundle, triggerData, subData,
+            },
+          },
+          strategiesSubsData: { userProxy: owner, isEnabled: true, strategySubHash: '0xhash' },
+        } as unknown as ParseData;
+
+        const result = parseStrategiesAutomatedPosition(parseData) as Position.Automated;
+
+        it('should identify the TSI optimized strategy', () => {
+          expect(result.strategy.strategyOrBundleId).to.equal(expectedBundleId);
+          expect(result.strategy.strategyId).to.equal(expectedStrategyId);
+          expect(result.protocol.id).to.equal(ProtocolIdentifiers.StrategiesAutomation.AaveV3);
+        });
+
+        it('should decode sub data including the TSI limits and total amount', () => {
+          expect(result.strategyData.decoded.subData).to.eql({
+            collAsset: weth,
+            collAssetId: 0,
+            debtAsset: usdc,
+            debtAssetId: 1,
+            marketAddr: market,
+            owner,
+            tsi: '10000000000000000',
+            slippage: '5000000000000000',
+            totalAmount: '10000000000000000000',
+            maxPriceDrift: '50000000000000000',
+          });
+        });
+
+        it('should fill specific with the trigger price and TSI limits', () => {
+          expect(result.specific).to.eql({
+            collAsset: weth,
+            collAssetId: 0,
+            debtAsset: usdc,
+            debtAssetId: 1,
+            baseToken: weth,
+            quoteToken: usdc,
+            price: '1500',
+            ratioState,
+            tsi: '10000000000000000',
+            slippage: '5000000000000000',
+            totalAmount: '10000000000000000000',
+            maxPriceDrift: '50000000000000000',
+          });
+        });
+      });
+    });
+  });
 });
