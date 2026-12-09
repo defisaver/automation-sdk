@@ -152,6 +152,10 @@ export namespace Strategies {
     EoaCloseOnPrice = 'eoa-close-on-price',
     TsiOptimizedCloseOnPrice = 'tsi-optimized-close-on-price',
     EoaTsiOptimizedCloseOnPrice = 'eoa-tsi-optimized-close-on-price',
+    TsiOptimizedRepay = 'tsi-optimized-repay',
+    EoaTsiOptimizedRepay = 'eoa-tsi-optimized-repay',
+    TsiOptimizedBoost = 'tsi-optimized-boost',
+    EoaTsiOptimizedBoost = 'eoa-tsi-optimized-boost',
     TrailingStopToColl = 'trailing-stop-to-collateral',
     TrailingStopToDebt = 'trailing-stop-to-debt',
     Rebond = 'rebond',
@@ -284,6 +288,11 @@ export namespace Bundles {
     SPARK_EOA_LIQUIDATION_PROTECTION = 93,
     AAVE_V3_SW_TSI_OPTIMIZED_CLOSE = 94,
     AAVE_V3_EOA_TSI_OPTIMIZED_CLOSE = 95,
+    // TODO: confirm once the bundles are deployed
+    AAVE_V3_SW_TSI_OPTIMIZED_REPAY = 96,
+    AAVE_V3_EOA_TSI_OPTIMIZED_REPAY = 97,
+    AAVE_V3_SW_TSI_OPTIMIZED_BOOST = 98,
+    AAVE_V3_EOA_TSI_OPTIMIZED_BOOST = 99,
   }
 
   export enum OptimismIds {
@@ -302,6 +311,11 @@ export namespace Bundles {
     AAVE_V3_EOA_LIQUIDATION_PROTECTION = 12,
     AAVE_V3_SW_TSI_OPTIMIZED_CLOSE = 13,
     AAVE_V3_EOA_TSI_OPTIMIZED_CLOSE = 14,
+    // TODO: confirm once the bundles are deployed
+    AAVE_V3_SW_TSI_OPTIMIZED_REPAY = 15,
+    AAVE_V3_EOA_TSI_OPTIMIZED_REPAY = 16,
+    AAVE_V3_SW_TSI_OPTIMIZED_BOOST = 17,
+    AAVE_V3_EOA_TSI_OPTIMIZED_BOOST = 18,
   }
 
   export enum BaseIds {
@@ -347,6 +361,11 @@ export namespace Bundles {
     MORPHO_BLUE_EOA_LIQUIDATION_PROTECTION = 42,
     AAVE_V3_SW_TSI_OPTIMIZED_CLOSE = 43,
     AAVE_V3_EOA_TSI_OPTIMIZED_CLOSE = 44,
+    // TODO: confirm once the bundles are deployed
+    AAVE_V3_SW_TSI_OPTIMIZED_REPAY = 45,
+    AAVE_V3_EOA_TSI_OPTIMIZED_REPAY = 46,
+    AAVE_V3_SW_TSI_OPTIMIZED_BOOST = 47,
+    AAVE_V3_EOA_TSI_OPTIMIZED_BOOST = 48,
   }
 
   export enum ArbitrumIds {
@@ -392,5 +411,10 @@ export namespace Bundles {
     MORPHO_BLUE_EOA_CLOSE = 39,
     AAVE_V3_SW_TSI_OPTIMIZED_CLOSE = 40,
     AAVE_V3_EOA_TSI_OPTIMIZED_CLOSE = 41,
+    // TODO: confirm once the bundles are deployed
+    AAVE_V3_SW_TSI_OPTIMIZED_REPAY = 42,
+    AAVE_V3_EOA_TSI_OPTIMIZED_REPAY = 43,
+    AAVE_V3_SW_TSI_OPTIMIZED_BOOST = 44,
+    AAVE_V3_EOA_TSI_OPTIMIZED_BOOST = 45,
   }
 }

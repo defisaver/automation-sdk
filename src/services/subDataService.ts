@@ -748,6 +748,72 @@ export const aaveV3TsiOptimizedCloseGenericSubData = {
     };
   },
 };
+export const aaveV3TsiOptimizedLeverageManagementSubData = {
+  encode(
+    collAsset: EthereumAddress,
+    collAssetId: number,
+    debtAsset: EthereumAddress,
+    debtAssetId: number,
+    marketAddr: EthereumAddress,
+    user: EthereumAddress,
+    tsi: string,
+    slippage: string,
+    totalAmount: string,
+    maxPriceDrift: string,
+  ): SubData {
+    const encodedColl = AbiCoder.encodeParameter('address', collAsset);
+    const encodedCollId = AbiCoder.encodeParameter('uint16', collAssetId);
+    const encodedDebt = AbiCoder.encodeParameter('address', debtAsset);
+    const encodedDebtId = AbiCoder.encodeParameter('uint16', debtAssetId);
+    const encodedMarket = AbiCoder.encodeParameter('address', marketAddr);
+    const encodedUser = AbiCoder.encodeParameter('address', user);
+    const encodedTsi = AbiCoder.encodeParameter('uint256', tsi);
+    const encodedSlippage = AbiCoder.encodeParameter('uint256', slippage);
+    const encodedTotalAmount = AbiCoder.encodeParameter('uint256', totalAmount);
+    const encodedMaxPriceDrift = AbiCoder.encodeParameter('uint256', maxPriceDrift);
+
+    return [
+      encodedColl,
+      encodedCollId,
+      encodedDebt,
+      encodedDebtId,
+      encodedMarket,
+      encodedUser,
+      encodedTsi,
+      encodedSlippage,
+      encodedTotalAmount,
+      encodedMaxPriceDrift,
+    ];
+  },
+
+  decode(subData: SubData): {
+    collAsset: EthereumAddress,
+    collAssetId: number,
+    debtAsset: EthereumAddress,
+    debtAssetId: number,
+    marketAddr: EthereumAddress,
+    owner: EthereumAddress,
+    tsi: string,
+    slippage: string,
+    totalAmount: string,
+    maxPriceDrift: string,
+  } {
+    const collAsset = AbiCoder.decodeParameter('address', subData[0]) as unknown as EthereumAddress;
+    const collAssetId = Number(AbiCoder.decodeParameter('uint16', subData[1]));
+    const debtAsset = AbiCoder.decodeParameter('address', subData[2]) as unknown as EthereumAddress;
+    const debtAssetId = Number(AbiCoder.decodeParameter('uint16', subData[3]));
+    const marketAddr = AbiCoder.decodeParameter('address', subData[4]) as unknown as EthereumAddress;
+    const owner = AbiCoder.decodeParameter('address', subData[5]) as unknown as EthereumAddress;
+    const tsi = AbiCoder.decodeParameter('uint256', subData[6]) as unknown as string;
+    const slippage = AbiCoder.decodeParameter('uint256', subData[7]) as unknown as string;
+    const totalAmount = AbiCoder.decodeParameter('uint256', subData[8]) as unknown as string;
+    const maxPriceDrift = AbiCoder.decodeParameter('uint256', subData[9]) as unknown as string;
+
+    return {
+      collAsset, collAssetId, debtAsset, debtAssetId, marketAddr, owner, tsi, slippage, totalAmount, maxPriceDrift,
+    };
+  },
+};
 export const aaveV3CollateralSwitchSubData = {
   encode(
     fromAsset: EthereumAddress,

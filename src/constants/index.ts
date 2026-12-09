@@ -754,6 +754,26 @@ export const MAINNET_BUNDLES_INFO: MainnetBundleInfo = {
     strategyId: Strategies.Identifiers.EoaTsiOptimizedCloseOnPrice,
     protocol: PROTOCOLS.AaveV3,
   },
+  [Bundles.MainnetIds.AAVE_V3_SW_TSI_OPTIMIZED_REPAY]: {
+    strategyOrBundleId: Bundles.MainnetIds.AAVE_V3_SW_TSI_OPTIMIZED_REPAY,
+    strategyId: Strategies.Identifiers.TsiOptimizedRepay,
+    protocol: PROTOCOLS.AaveV3,
+  },
+  [Bundles.MainnetIds.AAVE_V3_EOA_TSI_OPTIMIZED_REPAY]: {
+    strategyOrBundleId: Bundles.MainnetIds.AAVE_V3_EOA_TSI_OPTIMIZED_REPAY,
+    strategyId: Strategies.Identifiers.EoaTsiOptimizedRepay,
+    protocol: PROTOCOLS.AaveV3,
+  },
+  [Bundles.MainnetIds.AAVE_V3_SW_TSI_OPTIMIZED_BOOST]: {
+    strategyOrBundleId: Bundles.MainnetIds.AAVE_V3_SW_TSI_OPTIMIZED_BOOST,
+    strategyId: Strategies.Identifiers.TsiOptimizedBoost,
+    protocol: PROTOCOLS.AaveV3,
+  },
+  [Bundles.MainnetIds.AAVE_V3_EOA_TSI_OPTIMIZED_BOOST]: {
+    strategyOrBundleId: Bundles.MainnetIds.AAVE_V3_EOA_TSI_OPTIMIZED_BOOST,
+    strategyId: Strategies.Identifiers.EoaTsiOptimizedBoost,
+    protocol: PROTOCOLS.AaveV3,
+  },
 };
 
 export const OPTIMISM_BUNDLES_INFO: OptimismBundleInfo = {
@@ -830,6 +850,26 @@ export const OPTIMISM_BUNDLES_INFO: OptimismBundleInfo = {
   [Bundles.OptimismIds.AAVE_V3_EOA_TSI_OPTIMIZED_CLOSE]: {
     strategyOrBundleId: Bundles.OptimismIds.AAVE_V3_EOA_TSI_OPTIMIZED_CLOSE,
     strategyId: Strategies.Identifiers.EoaTsiOptimizedCloseOnPrice,
+    protocol: PROTOCOLS.AaveV3,
+  },
+  [Bundles.OptimismIds.AAVE_V3_SW_TSI_OPTIMIZED_REPAY]: {
+    strategyOrBundleId: Bundles.OptimismIds.AAVE_V3_SW_TSI_OPTIMIZED_REPAY,
+    strategyId: Strategies.Identifiers.TsiOptimizedRepay,
+    protocol: PROTOCOLS.AaveV3,
+  },
+  [Bundles.OptimismIds.AAVE_V3_EOA_TSI_OPTIMIZED_REPAY]: {
+    strategyOrBundleId: Bundles.OptimismIds.AAVE_V3_EOA_TSI_OPTIMIZED_REPAY,
+    strategyId: Strategies.Identifiers.EoaTsiOptimizedRepay,
+    protocol: PROTOCOLS.AaveV3,
+  },
+  [Bundles.OptimismIds.AAVE_V3_SW_TSI_OPTIMIZED_BOOST]: {
+    strategyOrBundleId: Bundles.OptimismIds.AAVE_V3_SW_TSI_OPTIMIZED_BOOST,
+    strategyId: Strategies.Identifiers.TsiOptimizedBoost,
+    protocol: PROTOCOLS.AaveV3,
+  },
+  [Bundles.OptimismIds.AAVE_V3_EOA_TSI_OPTIMIZED_BOOST]: {
+    strategyOrBundleId: Bundles.OptimismIds.AAVE_V3_EOA_TSI_OPTIMIZED_BOOST,
+    strategyId: Strategies.Identifiers.EoaTsiOptimizedBoost,
     protocol: PROTOCOLS.AaveV3,
   },
 };
@@ -1045,6 +1085,26 @@ export const BASE_BUNDLES_INFO: BaseBundleInfo = {
     strategyId: Strategies.Identifiers.EoaTsiOptimizedCloseOnPrice,
     protocol: PROTOCOLS.AaveV3,
   },
+  [Bundles.BaseIds.AAVE_V3_SW_TSI_OPTIMIZED_REPAY]: {
+    strategyOrBundleId: Bundles.BaseIds.AAVE_V3_SW_TSI_OPTIMIZED_REPAY,
+    strategyId: Strategies.Identifiers.TsiOptimizedRepay,
+    protocol: PROTOCOLS.AaveV3,
+  },
+  [Bundles.BaseIds.AAVE_V3_EOA_TSI_OPTIMIZED_REPAY]: {
+    strategyOrBundleId: Bundles.BaseIds.AAVE_V3_EOA_TSI_OPTIMIZED_REPAY,
+    strategyId: Strategies.Identifiers.EoaTsiOptimizedRepay,
+    protocol: PROTOCOLS.AaveV3,
+  },
+  [Bundles.BaseIds.AAVE_V3_SW_TSI_OPTIMIZED_BOOST]: {
+    strategyOrBundleId: Bundles.BaseIds.AAVE_V3_SW_TSI_OPTIMIZED_BOOST,
+    strategyId: Strategies.Identifiers.TsiOptimizedBoost,
+    protocol: PROTOCOLS.AaveV3,
+  },
+  [Bundles.BaseIds.AAVE_V3_EOA_TSI_OPTIMIZED_BOOST]: {
+    strategyOrBundleId: Bundles.BaseIds.AAVE_V3_EOA_TSI_OPTIMIZED_BOOST,
+    strategyId: Strategies.Identifiers.EoaTsiOptimizedBoost,
+    protocol: PROTOCOLS.AaveV3,
+  },
 };
 
 export const ARBITRUM_BUNDLES_INFO: ArbitrumBundleInfo = {
@@ -1257,6 +1317,26 @@ export const ARBITRUM_BUNDLES_INFO: ArbitrumBundleInfo = {
   [Bundles.ArbitrumIds.AAVE_V3_EOA_TSI_OPTIMIZED_CLOSE]: {
     strategyOrBundleId: Bundles.ArbitrumIds.AAVE_V3_EOA_TSI_OPTIMIZED_CLOSE,
     strategyId: Strategies.Identifiers.EoaTsiOptimizedCloseOnPrice,
+    protocol: PROTOCOLS.AaveV3,
+  },
+  [Bundles.ArbitrumIds.AAVE_V3_SW_TSI_OPTIMIZED_REPAY]: {
+    strategyOrBundleId: Bundles.ArbitrumIds.AAVE_V3_SW_TSI_OPTIMIZED_REPAY,
+    strategyId: Strategies.Identifiers.TsiOptimizedRepay,
+    protocol: PROTOCOLS.AaveV3,
+  },
+  [Bundles.ArbitrumIds.AAVE_V3_EOA_TSI_OPTIMIZED_REPAY]: {
+    strategyOrBundleId: Bundles.ArbitrumIds.AAVE_V3_EOA_TSI_OPTIMIZED_REPAY,
+    strategyId: Strategies.Identifiers.EoaTsiOptimizedRepay,
+    protocol: PROTOCOLS.AaveV3,
+  },
+  [Bundles.ArbitrumIds.AAVE_V3_SW_TSI_OPTIMIZED_BOOST]: {
+    strategyOrBundleId: Bundles.ArbitrumIds.AAVE_V3_SW_TSI_OPTIMIZED_BOOST,
+    strategyId: Strategies.Identifiers.TsiOptimizedBoost,
+    protocol: PROTOCOLS.AaveV3,
+  },
+  [Bundles.ArbitrumIds.AAVE_V3_EOA_TSI_OPTIMIZED_BOOST]: {
+    strategyOrBundleId: Bundles.ArbitrumIds.AAVE_V3_EOA_TSI_OPTIMIZED_BOOST,
+    strategyId: Strategies.Identifiers.EoaTsiOptimizedBoost,
     protocol: PROTOCOLS.AaveV3,
   },
 };
