@@ -748,6 +748,88 @@ export const aaveV3TsiOptimizedCloseGenericSubData = {
     };
   },
 };
+export const aaveV3TsiOptimizedLeverageManagementSubData = {
+  encode(
+    collAsset: EthereumAddress,
+    collAssetId: number,
+    debtAsset: EthereumAddress,
+    debtAssetId: number,
+    marketAddr: EthereumAddress,
+    user: EthereumAddress,
+    ratioState: RatioState,
+    minimumRatio: number,
+    targetAmount: string,
+    minPrice: number,
+    maxPrice: number,
+    tsi: string,
+    slippage: string,
+  ): SubData {
+    const encodedColl = AbiCoder.encodeParameter('address', collAsset);
+    const encodedCollId = AbiCoder.encodeParameter('uint16', collAssetId);
+    const encodedDebt = AbiCoder.encodeParameter('address', debtAsset);
+    const encodedDebtId = AbiCoder.encodeParameter('uint16', debtAssetId);
+    const encodedMarket = AbiCoder.encodeParameter('address', marketAddr);
+    const encodedUser = AbiCoder.encodeParameter('address', user);
+    const encodedRatioState = AbiCoder.encodeParameter('uint8', ratioState);
+    const encodedMinimumRatio = AbiCoder.encodeParameter('uint256', ratioPercentageToWei(minimumRatio));
+    const encodedTargetAmount = AbiCoder.encodeParameter('uint256', targetAmount);
+    // Prices of the sell token in the buy token, in 18 decimals
+    const encodedMinPrice = AbiCoder.encodeParameter('uint256', new Dec(minPrice.toString()).mul(10 ** 18).floor().toString());
+    const encodedMaxPrice = AbiCoder.encodeParameter('uint256', new Dec(maxPrice.toString()).mul(10 ** 18).floor().toString());
+    const encodedTsi = AbiCoder.encodeParameter('uint256', tsi);
+    const encodedSlippage = AbiCoder.encodeParameter('uint256', slippage);
+
+    return [
+      encodedColl,
+      encodedCollId,
+      encodedDebt,
+      encodedDebtId,
+      encodedMarket,
+      encodedUser,
+      encodedRatioState,
+      encodedMinimumRatio,
+      encodedTargetAmount,
+      encodedMinPrice,
+      encodedMaxPrice,
+      encodedTsi,
+      encodedSlippage,
+    ];
+  },
+
+  decode(subData: SubData): {
+    collAsset: EthereumAddress,
+    collAssetId: number,
+    debtAsset: EthereumAddress,
+    debtAssetId: number,
+    marketAddr: EthereumAddress,
+    owner: EthereumAddress,
+    ratioState: RatioState,
+    minimumRatio: number,
+    targetAmount: string,
+    minPrice: string,
+    maxPrice: string,
+    tsi: string,
+    slippage: string,
+  } {
+    const collAsset = AbiCoder.decodeParameter('address', subData[0]) as unknown as EthereumAddress;
+    const collAssetId = Number(AbiCoder.decodeParameter('uint16', subData[1]));
+    const debtAsset = AbiCoder.decodeParameter('address', subData[2]) as unknown as EthereumAddress;
+    const debtAssetId = Number(AbiCoder.decodeParameter('uint16', subData[3]));
+    const marketAddr = AbiCoder.decodeParameter('address', subData[4]) as unknown as EthereumAddress;
+    const owner = AbiCoder.decodeParameter('address', subData[5]) as unknown as EthereumAddress;
+    const ratioState = Number(AbiCoder.decodeParameter('uint8', subData[6])) as RatioState;
+    const minimumRatio = weiToRatioPercentage(AbiCoder.decodeParameter('uint256', subData[7]) as unknown as string);
+    const targetAmount = AbiCoder.decodeParameter('uint256', subData[8]) as unknown as string;
+    const minPrice = new Dec(AbiCoder.decodeParameter('uint256', subData[9]) as unknown as string).div(10 ** 18).toDP(18).toString();
+    const maxPrice = new Dec(AbiCoder.decodeParameter('uint256', subData[10]) as unknown as string).div(10 ** 18).toDP(18).toString();
+    const tsi = AbiCoder.decodeParameter('uint256', subData[11]) as unknown as string;
+    const slippage = AbiCoder.decodeParameter('uint256', subData[12]) as unknown as string;
+
+    return {
+      collAsset, collAssetId, debtAsset, debtAssetId, marketAddr, owner, ratioState, minimumRatio, targetAmount, minPrice, maxPrice, tsi, slippage,
+    };
+  },
+};
 export const aaveV3CollateralSwitchSubData = {
   encode(
     fromAsset: EthereumAddress,

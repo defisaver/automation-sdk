@@ -464,6 +464,37 @@ function parseAaveV3TsiOptimizedCloseOnPrice(position: Position.Automated, parse
   return _position;
 }
 
+function parseAaveV3TsiOptimizedLeverageManagement(position: Position.Automated, parseData: ParseData): Position.Automated {
+  const _position = cloneDeep(position);
+  const { subStruct } = parseData.subscriptionEventData;
+
+  const triggerData = triggerService.aaveV3QuotePriceTrigger.decode(subStruct.triggerData);
+  const subData = subDataService.aaveV3TsiOptimizedLeverageManagementSubData.decode(subStruct.subData);
+
+  _position.strategyData.decoded.triggerData = triggerData;
+  _position.strategyData.decoded.subData = subData;
+  _position.positionId = getPositionId(_position.chainId, _position.protocol.id, _position.owner, Math.random());
+
+  _position.specific = {
+    collAsset: subData.collAsset,
+    collAssetId: subData.collAssetId,
+    debtAsset: subData.debtAsset,
+    debtAssetId: subData.debtAssetId,
+    baseToken: triggerData.baseTokenAddress,
+    quoteToken: triggerData.quoteTokenAddress,
+    price: triggerData.price,
+    ratioState: triggerData.ratioState,
+    minimumRatio: subData.minimumRatio,
+    targetAmount: subData.targetAmount,
+    minPrice: subData.minPrice,
+    maxPrice: subData.maxPrice,
+    tsi: subData.tsi,
+    slippage: subData.slippage,
+  };
+
+  return _position;
+}
+
 function parseAaveV3CollateralSwitch(position: Position.Automated, parseData: ParseData): Position.Automated {
   const _position = cloneDeep(position);
   const { subStruct } = parseData.subscriptionEventData;
@@ -1647,6 +1678,10 @@ const parsingMethodsMapping: StrategiesToProtocolVersionMapping = {
     [Strategies.Identifiers.EoaCloseOnPrice]: parseAaveV3CloseOnPrice,
     [Strategies.Identifiers.TsiOptimizedCloseOnPrice]: parseAaveV3TsiOptimizedCloseOnPrice,
     [Strategies.Identifiers.EoaTsiOptimizedCloseOnPrice]: parseAaveV3TsiOptimizedCloseOnPrice,
+    [Strategies.Identifiers.TsiOptimizedRepay]: parseAaveV3TsiOptimizedLeverageManagement,
+    [Strategies.Identifiers.EoaTsiOptimizedRepay]: parseAaveV3TsiOptimizedLeverageManagement,
+    [Strategies.Identifiers.TsiOptimizedBoost]: parseAaveV3TsiOptimizedLeverageManagement,
+    [Strategies.Identifiers.EoaTsiOptimizedBoost]: parseAaveV3TsiOptimizedLeverageManagement,
     [Strategies.Identifiers.CollateralSwitch]: parseAaveV3CollateralSwitch,
     [Strategies.Identifiers.EoaCollateralSwitch]: parseAaveV3CollateralSwitch,
     [Strategies.Identifiers.DebtSwitch]: parseAaveV3DebtSwitch,

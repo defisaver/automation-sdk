@@ -450,6 +450,34 @@ export const aaveV3Encode = {
     return [strategyOrBundleId, isBundle, triggerDataEncoded, subDataEncoded];
   },
 
+  tsiOptimizedLeverageManagementGeneric(
+    strategyOrBundleId: number,
+    isBoost: boolean,
+    price: number,
+    priceState: RatioState,
+    collAsset: EthereumAddress,
+    collAssetId: number,
+    debtAsset: EthereumAddress,
+    debtAssetId: number,
+    marketAddr: EthereumAddress,
+    user: EthereumAddress,
+    minimumRatio: number,
+    targetAmount: string,
+    minPrice: number,
+    maxPrice: number,
+    tsi: string,
+    slippage: string,
+  ) {
+    const isBundle = true;
+    const ratioState = isBoost ? RatioState.OVER : RatioState.UNDER;
+    const subDataEncoded = subDataService.aaveV3TsiOptimizedLeverageManagementSubData.encode(
+      collAsset, collAssetId, debtAsset, debtAssetId, marketAddr, user, ratioState, minimumRatio, targetAmount, minPrice, maxPrice, tsi, slippage,
+    );
+    const triggerDataEncoded = triggerService.aaveV3QuotePriceTrigger.encode(collAsset, debtAsset, price, priceState);
+
+    return [strategyOrBundleId, isBundle, triggerDataEncoded, subDataEncoded];
+  },
+
   collateralSwitch(
     strategyOrBundleId: number,
     fromAsset: EthereumAddress,

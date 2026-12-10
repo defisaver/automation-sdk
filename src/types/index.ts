@@ -178,6 +178,23 @@ export declare namespace Position {
       ratio: number,
     }
 
+    interface AaveV3TsiOptimizedLeverageManagement extends Base {
+      collAsset: EthereumAddress,
+      collAssetId: number,
+      debtAsset: EthereumAddress,
+      debtAssetId: number,
+      baseToken: EthereumAddress,
+      quoteToken: EthereumAddress,
+      price: string,
+      ratioState: RatioState,
+      minimumRatio: number,
+      targetAmount: string,
+      minPrice: string,
+      maxPrice: string,
+      tsi: string,
+      slippage: string,
+    }
+
     interface BoostOnPriceMorpho extends Base {
       marketId: string;
       subHash: string;
@@ -306,6 +323,7 @@ export declare namespace Position {
     | Specific.CompoundV3LeverageManagementOnPrice
     | Specific.CompoundV3CloseOnPrice
     | Specific.AaveV3CloseOnPriceGeneric
+    | Specific.AaveV3TsiOptimizedLeverageManagement
     | Specific.AaveV4LeverageManagementOnPrice
     | Specific.AaveV4CloseOnPrice
     | Specific.SparkOnPrice;

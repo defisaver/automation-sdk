@@ -1017,6 +1017,119 @@ describe('Feature: strategySubService.ts', () => {
       });
     });
 
+    describe('tsiOptimizedLeverageManagementGeneric()', () => {
+      const examples: Array<[
+        [StrategyOrBundleIds, boolean, TriggerData, SubData],
+        [
+          strategyOrBundleId: number,
+          isBoost: boolean,
+          price: number,
+          priceState: RatioState,
+          collAsset: EthereumAddress,
+          collAssetId: number,
+          debtAsset: EthereumAddress,
+          debtAssetId: number,
+          marketAddr: EthereumAddress,
+          user: EthereumAddress,
+          minimumRatio: number,
+          targetAmount: string,
+          minPrice: number,
+          maxPrice: number,
+          tsi: string,
+          slippage: string,
+        ]
+      ]> = [
+        // Repay of 10 WETH when the price drops under 1500
+        [
+          [
+            Bundles.MainnetIds.AAVE_V3_SW_TSI_OPTIMIZED_REPAY,
+            true,
+            ['0x000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb4800000000000000000000000000000000000000000000000000000022ecb25c000000000000000000000000000000000000000000000000000000000000000001'],
+            [
+              '0x000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2',
+              '0x0000000000000000000000000000000000000000000000000000000000000000',
+              '0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
+              '0x0000000000000000000000000000000000000000000000000000000000000001',
+              '0x0000000000000000000000002f39d218133afab8f2b819b1066c7e434ad94e9e',
+              '0x0000000000000000000000001234567890123456789012345678901234567890',
+              '0x0000000000000000000000000000000000000000000000000000000000000001',
+              '0x0000000000000000000000000000000000000000000000000000000000000000',
+              '0x0000000000000000000000000000000000000000000000008ac7230489e80000',
+              '0x00000000000000000000000000000000000000000000003635c9adc5dea00000',
+              '0x000000000000000000000000000000000000000000000056bc75e2d631000000',
+              '0x000000000000000000000000000000000000000000000000002386f26fc10000',
+              '0x0000000000000000000000000000000000000000000000000011c37937e08000',
+            ],
+          ],
+          [
+            Bundles.MainnetIds.AAVE_V3_SW_TSI_OPTIMIZED_REPAY,
+            false,
+            1500,
+            RatioState.UNDER,
+            web3Utils.toChecksumAddress(getAssetInfo('WETH', ChainId.Ethereum).address),
+            0,
+            web3Utils.toChecksumAddress(getAssetInfo('USDC', ChainId.Ethereum).address),
+            1,
+            web3Utils.toChecksumAddress('0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e'),
+            web3Utils.toChecksumAddress('0x1234567890123456789012345678901234567890'),
+            0, // minimumRatio
+            '10000000000000000000', // targetAmount
+            1000, // minPrice
+            1600, // maxPrice
+            '10000000000000000', // tsi
+            '5000000000000000', // slippage
+          ],
+        ],
+        // EOA boost of 20000 USDC when the price drops under 4000.5, sub data ratio state still boost
+        [
+          [
+            Bundles.MainnetIds.AAVE_V3_EOA_TSI_OPTIMIZED_BOOST,
+            true,
+            ['0x000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb480000000000000000000000000000000000000000000000000000005d24d690800000000000000000000000000000000000000000000000000000000000000001'],
+            [
+              '0x000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2',
+              '0x0000000000000000000000000000000000000000000000000000000000000000',
+              '0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
+              '0x0000000000000000000000000000000000000000000000000000000000000001',
+              '0x0000000000000000000000002f39d218133afab8f2b819b1066c7e434ad94e9e',
+              '0x0000000000000000000000001234567890123456789012345678901234567890',
+              '0x0000000000000000000000000000000000000000000000000000000000000000',
+              '0x0000000000000000000000000000000000000000000000001158e460913d0000',
+              '0x00000000000000000000000000000000000000000000000000000004a817c800',
+              '0x0000000000000000000000000000000000000000000000000000b5e620f48000',
+              '0x00000000000000000000000000000000000000000000000000019945ca262000',
+              '0x0000000000000000000000000000000000000000000000000000000000000000',
+              '0x0000000000000000000000000000000000000000000000000000000000000000',
+            ],
+          ],
+          [
+            Bundles.MainnetIds.AAVE_V3_EOA_TSI_OPTIMIZED_BOOST,
+            true,
+            4000.5,
+            RatioState.UNDER,
+            web3Utils.toChecksumAddress(getAssetInfo('WETH', ChainId.Ethereum).address),
+            0,
+            web3Utils.toChecksumAddress(getAssetInfo('USDC', ChainId.Ethereum).address),
+            1,
+            web3Utils.toChecksumAddress('0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e'),
+            web3Utils.toChecksumAddress('0x1234567890123456789012345678901234567890'),
+            125, // minimumRatio
+            '20000000000', // targetAmount
+            0.0002, // minPrice
+            0.00045, // maxPrice
+            '0', // tsi
+            '0', // slippage
+          ],
+        ],
+      ];
+
+      examples.forEach(([expected, actual]) => {
+        it(`Given ${JSON.stringify(actual)} should return expected value: ${JSON.stringify(expected)}`, () => {
+          expect(aaveV3Encode.tsiOptimizedLeverageManagementGeneric(...actual)).to.eql(expected);
+        });
+      });
+    });
+
     describe('collateralSwitch()', () => {
       const examples: Array<[
         [StrategyOrBundleIds, boolean, TriggerData, SubData],
